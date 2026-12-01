@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Invitation Link Maker</title>
+<style>
+:root{--bg:#f7efe0;--card:#fffaf0;--ink:#4a0e1c;--soft:#7b4a54;--gold:#8a6a2c;--line:#e3d3b0}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px 16px;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Sinhala",sans-serif}
+main{width:100%;max-width:30rem;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:24px 20px;display:grid;gap:16px}
+h1{margin:0;font-family:Georgia,serif;font-weight:500;font-size:1.5rem}
+p{margin:0;color:var(--soft);font-size:.92rem;line-height:1.5}
+label{display:grid;gap:6px;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);font-weight:600}
+input,select{width:100%;font:inherit;font-size:1rem;letter-spacing:0;text-transform:none;font-weight:400;padding:11px 12px;border:1px solid var(--line);border-radius:6px;background:#fff;color:var(--ink)}
+input:focus,select:focus{outline:2px solid var(--gold);outline-offset:1px}
+.out{word-break:break-all;padding:12px;border:1px dashed var(--gold);border-radius:6px;background:#fff;font-size:.9rem;min-height:3.2em}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+button,a.btn{flex:1;min-width:8rem;text-align:center;text-decoration:none;font:inherit;font-weight:600;font-size:.95rem;padding:12px;border-radius:6px;border:1px solid var(--ink);background:var(--ink);color:#f6e7bd;cursor:pointer}
+a.btn{background:transparent;color:var(--ink)}
+.ok{font-size:.85rem;color:var(--gold);min-height:1.2em}
+</style>
+</head>
+<body>
+<main>
+<h1>Invitation Link Maker</h1>
+<p>Type a guest's name, choose who is invited, then copy their personal link. Each guest sees their own name on the card.</p>
+<label for="gbase">Groom's website address
+<input id="gbase" type="url" placeholder="https://YOUR-USERNAME.github.io/groom-repo/" inputmode="url" autocomplete="off">
+</label>
+<label for="bbase">Bride's website address
+<input id="bbase" type="url" placeholder="https://YOUR-USERNAME.github.io/bride-repo/" inputmode="url" autocomplete="off">
+</label>
+<label for="page">Which invitation
+<select id="page">
+<option value="groom">Groom's side (homecoming)</option>
+<option value="bride">Bride's side</option>
+</select>
+</label>
+<label for="name">Guest name
+<input id="name" type="text" maxlength="40" placeholder="e.g. Nimal or Nimal &amp; Kamani" autocomplete="off">
+</label>
+<label for="kind">Invited
+<select id="kind">
+<option value="you">You (one person)</option>
+<option value="two">You both (two people)</option>
+<option value="family">You and your family</option>
+</select>
+</label>
+<div class="out" id="out" aria-live="polite">Fill in the website address to see the link.</div>
+<div class="row">
+<button type="button" id="copy">Copy link</button>
+<a class="btn" id="wa" href="#" target="_blank" rel="noopener noreferrer">Send on WhatsApp</a>
+</div>
+<div class="ok" id="ok"></div>
+</main>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var KEYS={groom:'invite-groom',bride:'invite-bride'};
+try{
+var g=localStorage.getItem(KEYS.groom),r=localStorage.getItem(KEYS.bride);
+if(g)$('gbase').value=g; if(r)$('bbase').value=r;
+}catch(e){}
+function build(){
+var side=$('page').value;
+var base=$(side==='bride'?'bbase':'gbase').value.trim();
+var file='';
+try{localStorage.setItem(KEYS.groom,$('gbase').value.trim());localStorage.setItem(KEYS.bride,$('bbase').value.trim())}catch(e){}
+if(!base){$('out').textContent='Fill in the '+(side==='bride'?"bride's":"groom's")+' website address to see the link.';$('wa').href='#';return '';}
+base=base.replace(/[?#].*$/,'').replace(/[^\/]*\.html$/,'');
+if(!/\/$/.test(base)) base+='/';
+var url=base+file;
+var p=[];
+var n=$('name').value.trim();
+if(n)p.push('name='+encodeURIComponent(n));
+p.push('for='+$('kind').value);
+url+='?'+p.join('&');
+$('out').textContent=url;
+var kind={you:'you',two:'you both',family:'you and your family'}[$('kind').value];
+var msg=(n?'Dear '+n+',\n':'')+'We would love to invite '+kind+' to our wedding homecoming. Please open your invitation:\n'+url;
+$('wa').href='https://wa.me/?text='+encodeURIComponent(msg);
+return url;
+}
+['gbase','bbase','page','name','kind'].forEach(function(i){$(i).addEventListener('input',build);$(i).addEventListener('change',build)});
+$('copy').addEventListener('click',function(){
+var u=build();if(!u){$('ok').textContent='Add the website address first.';return;}
+function done(){$('ok').textContent='Link copied. Paste it into a message.';}
+function fallback(){var r=document.createRange();r.selectNodeContents($('out'));var s=getSelection();s.removeAllRanges();s.addRange(r);$('ok').textContent='Link selected. Press and hold, then tap Copy.';}
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(done,fallback);}else fallback();
+});
+build();
+})();
+</script>
+</body>
+</html>
