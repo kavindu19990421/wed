@@ -175,6 +175,8 @@ body{
 .dir svg{width:max(11px,calc(var(--u)*1.7));height:max(11px,calc(var(--u)*1.7));fill:currentColor;flex:none}
 .dir:hover,.dir:focus-visible{background:var(--ink);color:var(--gold-light);border-color:var(--ink)}
 .dir:focus-visible{outline:2px solid var(--gold-deep);outline-offset:3px}
+.guest{font-family:var(--display),var(--sinhala);font-style:italic;font-weight:500;font-size:max(15px,calc(var(--u)*2.7));line-height:1.3;letter-spacing:.02em;color:var(--gold-deep);max-width:100%;overflow-wrap:anywhere}
+.guest[hidden]{display:none}
 .sweep{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:3}
 .sweep::before{
   content:"";position:absolute;top:-10%;bottom:-10%;left:-45%;width:38%;
@@ -250,6 +252,7 @@ body{
 
     <div class="inner">
       <div class="col">
+        <p class="r guest" id="guest" style="--i:0" hidden></p>
         <p class="r blessing" style="--i:0">With the blessings of our parents</p>
 
         <div class="r parents" style="--i:1">
@@ -258,7 +261,7 @@ body{
           <p class="p-name">Mr. and Mrs. Amarasinghe</p>
         </div>
 
-        <p class="r invite" style="--i:2">joyfully invite you to celebrate the wedding homecoming of</p>
+        <p class="r invite" style="--i:2">joyfully invite <span id="who">you</span> to celebrate the wedding homecoming of</p>
 
         <h1 class="names" aria-label="Deshani Nethmini Perera and Kavindu Srimal Amarasinghe">
           <span class="nm r" style="--i:3"><span class="first">Deshani</span><span class="rest gold">Nethmini Perera</span></span>
@@ -315,6 +318,21 @@ body{
     frag.appendChild(s);
   }
   box.appendChild(frag);
+})();
+</script>
+
+<script>
+(function () {
+  try {
+    var q = new URLSearchParams(location.search);
+    var name = (q.get('name') || q.get('to') || '').replace(/\s+/g, ' ').trim().slice(0, 40);
+    var kind = (q.get('for') || 'you').toLowerCase();
+    var who = { you: 'you', two: 'you both', family: 'you and your family' };
+    var w = document.getElementById('who');
+    if (w && who[kind]) w.textContent = who[kind];
+    var g = document.getElementById('guest');
+    if (g && name) { g.textContent = 'Dear ' + name; g.hidden = false; }
+  } catch (e) {}
 })();
 </script>
 
