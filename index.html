@@ -162,6 +162,19 @@ body{
 .val + .val{margin-top:0 !important}
 .val .sub{font-style:italic;font-weight:500;font-size:.78em;color:var(--ink-soft)}
 
+.dir{
+  display:inline-flex;align-items:center;gap:calc(var(--u)*.7);
+  margin-top:calc(var(--u)*.9);padding:calc(var(--u)*.5) calc(var(--u)*1.5);
+  font-family:var(--label);font-weight:500;font-size:max(10px,calc(var(--u)*1.35));letter-spacing:.24em;text-transform:uppercase;
+  color:var(--gold-deep);text-decoration:none;
+  border:1px solid rgba(138,106,44,.55);border-radius:999px;
+  background:rgba(255,255,255,.35);
+  transition:background .3s ease,color .3s ease,border-color .3s ease;
+  position:relative;z-index:4;
+}
+.dir svg{width:max(11px,calc(var(--u)*1.7));height:max(11px,calc(var(--u)*1.7));fill:currentColor;flex:none}
+.dir:hover,.dir:focus-visible{background:var(--ink);color:var(--gold-light);border-color:var(--ink)}
+.dir:focus-visible{outline:2px solid var(--gold-deep);outline-offset:3px}
 .sweep{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:3}
 .sweep::before{
   content:"";position:absolute;top:-10%;bottom:-10%;left:-45%;width:38%;
@@ -270,6 +283,10 @@ body{
           <span class="lbl gold">VENUE</span>
           <p class="val">Grand Holiday Resort</p>
           <p class="val">Wennappuwa</p>
+          <a class="dir" href="https://maps.google.com/maps/place//data=!4m2!3m1!1s0x3ae2c23a4dd77961:0x482ea8e5a3c09960?entry=s&amp;sa=X&amp;ved=2ahUKEwig9ZLBxLKYAxWUyTgGHd3YFUsQ4kB6BAgWEAA&amp;hl=en" target="_blank" rel="noopener noreferrer" aria-label="Get directions to Grand Holiday Resort, Wennappuwa on Google Maps">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a7 7 0 0 0-7 7c0 5 7 12 7 12s7-7 7-12a7 7 0 0 0-7-7Zm0 9.6a2.6 2.6 0 1 1 0-5.2 2.6 2.6 0 0 1 0 5.2Z"/></svg>
+            <span>Get Directions</span>
+          </a>
         </div>
         <div class="r d" style="--i:10">
           <span class="lbl gold">RSVP</span>
